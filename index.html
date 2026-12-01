@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주식 배당 계산기 - 월 배당 목표 역산, 세후 배당금 계산</title>
-<meta name="description" content="매월 받고 싶은 배당금을 넣으면 필요한 투자금과 종목별 금액을 계산합니다. 한국 주식, 미국 주식, 한국+미국 조합과 배당소득세를 반영합니다.">
+<meta name="description" content="매월 받고 싶은 배당금을 넣으면 필요한 투자금과 종목별 금액을 계산하는 무료 주식 배당 계산기. 한국 주식, 미국 주식, 한국+미국 조합과 배당소득세(15.4%)를 반영합니다.">
+<link rel="canonical" href="https://jusikbaedang.org/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="주식 배당 계산기">
+<meta property="og:title" content="주식 배당 계산기 - 월 배당 목표 역산, 세후 배당금 계산">
+<meta property="og:description" content="매월 받고 싶은 배당금을 넣으면 필요한 투자금과 종목별 금액을 세금까지 반영해 계산합니다. 무료.">
+<meta property="og:url" content="https://jusikbaedang.org/">
 <style>
 :root{
   color-scheme:light;
@@ -79,6 +87,9 @@ tbody tr:last-child td{border-bottom:0}
 .months span{flex:1;text-align:center;font-size:11px;color:var(--ink3)}
 details{margin-top:10px;font-size:14px}
 summary{cursor:pointer;color:var(--ink2)}
+.faq h3{font-size:15px;margin:16px 0 4px}
+.faq h3:first-of-type{margin-top:0}
+.faq p{margin:0;color:var(--ink2);font-size:14px}
 .notes{color:var(--ink3);font-size:13px;padding-left:18px;margin:0}
 .notes li{margin-bottom:4px}
 [hidden]{display:none!important}
@@ -166,6 +177,22 @@ summary{cursor:pointer;color:var(--ink2)}
 
     <div class="card" id="g-result"></div>
   </section>
+
+  <div class="card faq">
+    <h2>배당 계산, 자주 묻는 질문</h2>
+    <h3>월 100만원 배당을 받으려면 얼마가 필요한가요?</h3>
+    <p>필요한 투자금은 "목표 월 배당금 × 12 ÷ (배당수익률 × (1 − 세율))"로 계산합니다. 예를 들어 배당수익률이 연 4%인 한국 주식이라면 1,200만원 ÷ (4% × 84.6%) = 약 3억 5,461만원입니다. 배당수익률이 높을수록 필요한 금액은 줄어듭니다.</p>
+    <h3>배당소득세는 얼마인가요?</h3>
+    <p>한국 주식의 배당금은 소득세 14%와 지방소득세 1.4%를 합친 15.4%를 뗀 뒤 계좌에 들어옵니다. 100만원을 배당받으면 15만 4천원이 세금이고 84만 6천원을 받습니다.</p>
+    <h3>미국 주식 배당금의 세금은 어떻게 되나요?</h3>
+    <p>미국 주식의 배당금은 미국에서 15%를 먼저 뗀 뒤 들어옵니다. 이 세율이 국내 세율(14%)보다 높아 국내에서 추가로 떼는 세금은 없습니다. 배당금은 달러로 들어오므로 환율에 따라 원화 금액이 달라집니다.</p>
+    <h3>배당수익률이란 무엇인가요?</h3>
+    <p>1년 동안 받는 주당 배당금을 주가로 나눈 값입니다. 주가가 1만원이고 1년 배당금이 400원이면 배당수익률은 4%입니다. 배당금이 그대로여도 주가가 오르면 배당수익률은 낮아집니다.</p>
+    <h3>월배당과 분기배당은 무엇이 다른가요?</h3>
+    <p>월배당은 매달, 분기배당은 석 달에 한 번, 반기배당은 1년에 두 번, 연배당은 1년에 한 번 배당금을 줍니다. 1년 합계가 같아도 들어오는 달이 다르므로, 매달 고르게 받고 싶다면 월배당 종목이나 지급월이 서로 다른 종목을 섞어야 합니다.</p>
+    <h3>배당금이 많으면 세금을 더 내나요?</h3>
+    <p>이자와 배당을 합친 금융소득이 한 해 2,000만원을 넘으면 금융소득종합과세 대상이 되어, 다른 소득과 합쳐 세금을 다시 계산합니다. 이 경우 실제 세금은 이 계산기의 결과와 달라질 수 있습니다.</p>
+  </div>
 
   <div class="card">
     <h2>계산 기준</h2>
