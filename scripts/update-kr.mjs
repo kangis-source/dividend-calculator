@@ -34,7 +34,10 @@ const zipPath = join(mkdtempSync(join(tmpdir(), 'dart-')), 'corp.zip');
 writeFileSync(zipPath, zipBuf);
 const xml = execFileSync('unzip', ['-p', zipPath], { maxBuffer: 1 << 28 }).toString('utf8');
 const corpOf = {};
-for (const m of xml.matchAll(/<corp_code>(\d{8})<\/corp_code>[\s\S]*?<stock_code>\s*(\w{6})\s*<\/stock_code>/g)) corpOf[m[2]] = m[1];
+for (const b of xml.matchAll(/<list>([\s\S]*?)<\/list>/g)) {
+  const corp = b[1].match(/<corp_code>\s*(\d{8})\s*<\/corp_code>/), stock = b[1].match(/<stock_code>\s*(\w{6})\s*<\/stock_code>/);
+  if (corp && stock) corpOf[stock[1]] = corp[1];
+}
 
 // 3) 종목별 "배당에 관한 사항" 조회
 const toNum = v => { const n = parseFloat(String(v ?? '').replace(/,/g, '')); return Number.isFinite(n) ? n : null; };
@@ -51,7 +54,8 @@ for (const { name, code } of stocks) {
   if (j.status !== '000') { report.push([code, name, `자료 없음 (${j.status} ${j.message})`]); continue; }
   const pick = label => {
     const rows = j.list.filter(r => (r.se || '').replace(/\s/g, '').includes(label));
-    const row = rows.find(r => (r.stock_knd || '').includes(kind)) || (kind === '보통' && rows.length === 1 ? rows[0] : null);
+    const row = rows.find(r => (r.stock_knd || '').includes(kind))
+      || (kind === '보통' ? rows.find(r => toNum(r.thstrm) !== null) || rows[0] : null);
     return row || null;
   };
   // 당기·전기·전전기 3년 치. "-" 는 그해 배당이 없었다는 뜻이라 0 으로 센다.
@@ -64,7 +68,7 @@ for (const { name, code } of stocks) {
   const dps = dRow ? toNum(dRow.thstrm) : null;
   if (y === null) { report.push([code, name, '배당수익률 행을 찾지 못함: ' + [...new Set(j.list.map(r => r.se + '/' + r.stock_knd))].join(', ')]); continue; }
   kr[code] = { y, latest, years, dps, rcept: j.list[0].rcept_no };
-  report.push([code, name, `${years.length}년 평균 ${y}%  (연도별 ${years.join(' / ')}%, 최근 주당 ${dps ?? '?'}원)`]);
+  report.push([code, name, '← ' + j.list[0].corp_name, `${years.length}년 평균 ${y}%  (연도별 ${years.join(' / ')}%, 최근 주당 ${dps ?? '?'}원)`]);
 }
 
 // 4) 저장
