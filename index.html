@@ -171,7 +171,7 @@ summary{cursor:pointer;color:var(--ink2)}
     <h2>계산 기준</h2>
     <ul class="notes">
       <li>이 계산기는 입력한 숫자로 단순 계산한 참고용 예상치입니다. 투자 권유나 종목 추천, 세무 상담이 아니며, 투자 판단과 그 결과의 책임은 이용자 본인에게 있습니다.</li>
-      <li>"공시" 표시 종목의 배당수익률은 회사가 사업보고서에 신고한 최근 3년 현금배당수익률의 평균입니다. "미확인 값" 표시 종목과 배당 지급월은 확인되지 않은 값입니다. 배당은 회사 사정에 따라 줄거나 없어질 수 있고, 주가와 환율도 변합니다. 과거에 배당을 줬다고 앞으로도 준다는 뜻은 아닙니다.</li>
+      <li>"공시" 표시 종목의 배당수익률은 회사가 가장 최근 사업보고서에 신고한 현금배당수익률입니다. 날짜가 적힌 종목은 그날 주가와 발표된 배당금으로 계산했습니다. 한국 종목의 배당 지급월은 확인되지 않은 값입니다. 배당은 회사 사정에 따라 줄거나 없어질 수 있고, 주가와 환율도 변합니다. 과거에 배당을 줬다고 앞으로도 준다는 뜻은 아닙니다.</li>
       <li>"기본 선택" 표시는 처음 화면에 계산 결과를 보여 주려고 미리 체크해 둔 예시입니다. 추천이 아닙니다.</li>
       <li>한국 주식: 배당소득세 15.4% (소득세 14% + 지방소득세 1.4%)를 뗀 금액으로 계산합니다.</li>
       <li>미국 주식: 미국에서 15%를 떼고 들어오며, 국내에서 추가로 떼는 세금은 없는 것으로 계산합니다.</li>
@@ -276,7 +276,7 @@ const STOCKS = [
 
 // 공시에서 가져온 값(data.js)이 있으면 예시값 대신 쓴다
 const DATA = window.DIV_DATA;
-if (DATA) STOCKS.forEach(s => { const d = s.m === 'KR' && DATA.kr[s.code]; if (d) { s.y = d.y; s.src = d; } });
+if (DATA) STOCKS.forEach(s => { const d = s.m === 'KR' && DATA.kr[s.code]; if (d) { s.y = d.latest; s.src = d; } });
 // 공식 자료에서 직접 확인한 값(data-manual.js)
 const MANUAL = (window.DIV_MANUAL || {}).items || {};
 STOCKS.forEach(s => { const d = MANUAL[s.code]; if (d) { s.y = d.y; if (d.months) s.months = d.months; if (d.freq) s.freq = d.freq; s.man = d; } });
@@ -290,7 +290,7 @@ function capLabel(s){
   const eok = s.cap * 10;   // 십억 달러 → 억 달러
   return etf + (eok >= 10000 ? (eok / 10000).toFixed(2) + '조 달러' : comma(eok) + '억 달러');
 }
-const srcLabel = s => s.src ? '공시 ' + s.src.years.length + '년 평균 (최근 ' + s.src.latest + '%)' : s.man ? s.man.basis : '미확인 값';
+const srcLabel = s => s.src ? '공시 ' + DATA.year + '년 (' + s.src.years.length + '년 평균 ' + s.src.y + '%)' : s.man ? s.man.basis : '미확인 값';
 
 // ───── 숫자 도우미 ─────
 const $ = id => document.getElementById(id);
@@ -390,7 +390,7 @@ function renderStocks(){
     : gSort === 'yld' ? '배당수익률이 높은 순서입니다. 수익률이 높을수록 좋은 종목이라는 뜻은 아니며, 주가가 크게 내렸거나 배당이 줄어들 위험이 큰 종목일 수 있습니다.' : '';
   const shown = STOCKS.filter(s => gMkt === 'MIX' || s.m === gMkt);
   const parts = [];
-  if (shown.some(s => s.src)) parts.push('"공시 3년 평균" 종목은 회사가 ' + DATA.basis + '에 신고한 현금배당수익률의 평균입니다 (출처: ' + DATA.source + ', ' + DATA.updated + ' 확인).');
+  if (shown.some(s => s.src)) parts.push('"공시" 종목은 회사가 ' + DATA.year + ' 사업연도 사업보고서에 신고한 현금배당수익률입니다 (출처: ' + DATA.source + ', ' + DATA.updated + ' 확인). 괄호 안은 최근 3년 평균입니다.');
   if (shown.some(s => s.man)) parts.push('날짜가 적힌 종목은 그날 주가와 회사·운용사가 발표한 배당금으로 계산한 값입니다.');
   if (parts.length) parts.push('과거 실적이므로 앞으로의 배당과 현재 주가 기준 수익률은 다를 수 있습니다.');
   if (shown.some(s => !s.src && !s.man)) parts.push((parts.length ? '"미확인 값" 종목은' : '배당수익률과 배당주기는') + ' 아직 확인되지 않은 값이니 증권사나 공시에서 확인해 직접 고쳐 쓰세요.');

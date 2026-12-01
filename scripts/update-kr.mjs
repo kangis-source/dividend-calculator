@@ -1,5 +1,5 @@
 // 한국 종목의 배당수익률을 금융감독원 전자공시(OpenDART)에서 가져와 data.js 로 저장한다.
-// 회사가 사업보고서 "배당에 관한 사항"에 직접 신고한 현금배당수익률의 최근 3년 평균을 쓴다.
+// 회사가 사업보고서 "배당에 관한 사항"에 직접 신고한 현금배당수익률을 쓴다. 화면 기본값은 가장 최근 사업연도 값(latest)이고, 3년 평균(y)은 참고로 보여 준다.
 //
 // 실행:  DART_API_KEY 가 환경변수에 있어야 한다.
 //   node --env-file=<키가 든 .env 경로> scripts/update-kr.mjs [사업연도]
@@ -74,6 +74,7 @@ for (const { name, code } of stocks) {
 // 4) 저장
 const data = {
   updated: new Date().toISOString().slice(0, 10),
+  year: YEAR,
   basis: `${YEAR - 2}~${YEAR} 사업연도 사업보고서`,
   source: '금융감독원 전자공시시스템(DART)',
   kr,

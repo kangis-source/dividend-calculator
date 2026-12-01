@@ -1,6 +1,7 @@
 // scripts/update-kr.mjs 가 만든 파일입니다. 직접 고치지 마세요.
 window.DIV_DATA = {
  "updated": "2026-12-01",
+ "year": "2025",
  "basis": "2023~2025 사업연도 사업보고서",
  "source": "금융감독원 전자공시시스템(DART)",
  "kr": {
